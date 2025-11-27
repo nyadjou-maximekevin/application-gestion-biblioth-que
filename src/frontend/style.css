@@ -1,0 +1,502 @@
+/* ============================================
+   RÉINITIALISATION DES STYLES PAR DÉFAUT
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ============================================
+   STYLES DU BODY (FOND DE PAGE)
+   ============================================ */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    /* linear-gradient = dégradé de couleur */
+    min-height: 100vh; /* 100vh = 100% de la hauteur de l'écran */
+    padding: 20px;
+}
+
+/* ============================================
+   CONTENEUR PRINCIPAL
+   ============================================ */
+.container {
+    max-width: 1400px; /* Largeur maximale */
+    margin: 0 auto; /* Centrer horizontalement */
+    background: white;
+    border-radius: 15px; /* Coins arrondis */
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); /* Ombre portée */
+    overflow: hidden; /* Cache ce qui dépasse */
+}
+
+/* ============================================
+   EN-TÊTE ET NAVIGATION
+   ============================================ */
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+}
+
+header h1 {
+    margin-bottom: 20px;
+    font-size: 2em; /* 2 fois la taille normale */
+}
+
+/* Barre de navigation */
+nav {
+    display: flex; /* Flexbox pour aligner les boutons */
+    gap: 10px; /* Espacement entre les boutons */
+    flex-wrap: wrap; /* Passe à la ligne si nécessaire */
+}
+
+/* Boutons de navigation */
+.nav-btn {
+    padding: 12px 24px;
+    background: rgba(255, 255, 255, 0.2); /* Blanc semi-transparent */
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer; /* Curseur en forme de main */
+    font-size: 16px;
+    transition: all 0.3s; /* Animation de 0.3 secondes */
+}
+
+/* Effet au survol du bouton */
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px); /* Soulève le bouton de 2px */
+}
+
+/* Bouton actif (sélectionné) */
+.nav-btn.active {
+    background: white;
+    color: #667eea;
+    border-color: white;
+}
+
+/* ============================================
+   CONTENU PRINCIPAL
+   ============================================ */
+main {
+    padding: 30px;
+}
+
+/* Toutes les sections sont cachées par défaut */
+.section {
+    display: none;
+}
+
+/* Seule la section active est visible */
+.section.active {
+    display: block;
+}
+
+/* En-tête de section (titre + bouton) */
+.section-header {
+    display: flex;
+    justify-content: space-between; /* Espace entre titre et bouton */
+    align-items: center; /* Centrage vertical */
+    margin-bottom: 25px;
+    flex-wrap: wrap; /* Responsive */
+    gap: 15px;
+}
+
+.section-header h2 {
+    color: #333;
+    font-size: 1.8em;
+}
+
+/* ============================================
+   BOUTONS
+   ============================================ */
+
+/* Bouton principal (bleu/violet) */
+.btn-primary {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px); /* Soulève le bouton */
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4); /* Ajoute une ombre */
+}
+
+/* Bouton secondaire (gris) */
+.btn-secondary {
+    padding: 12px 24px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+    background: #5a6268; /* Gris plus foncé au survol */
+}
+
+/* Bouton danger (rouge) - Pour supprimer */
+.btn-danger {
+    padding: 8px 16px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+    margin-left: 5px;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+}
+
+/* Bouton succès (vert) - Pour retourner */
+.btn-success {
+    padding: 8px 16px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.btn-success:hover {
+    background: #218838;
+}
+
+/* Bouton édition (jaune) - Pour modifier */
+.btn-edit {
+    padding: 8px 16px;
+    background: #ffc107;
+    color: #333;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+    margin-right: 5px;
+}
+
+.btn-edit:hover {
+    background: #e0a800;
+}
+
+/* ============================================
+   BARRE DE RECHERCHE
+   ============================================ */
+.search-bar {
+    margin-bottom: 20px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 12px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+/* Effet quand on clique dans le champ */
+.search-bar input:focus {
+    outline: none; /* Enlève le contour par défaut */
+    border-color: #667eea; /* Bordure bleue */
+}
+
+/* ============================================
+   FILTRES (SELECT)
+   ============================================ */
+.filters {
+    margin-bottom: 20px;
+}
+
+.filters select {
+    padding: 10px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* ============================================
+   TABLEAUX
+   ============================================ */
+.table-container {
+    overflow-x: auto; /* Scroll horizontal si nécessaire */
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse; /* Fusionne les bordures */
+    background: white;
+}
+
+/* En-tête du tableau */
+thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase; /* Tout en majuscules */
+}
+
+/* Cellules du tableau */
+td {
+    padding: 15px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* Effet au survol d'une ligne */
+tbody tr:hover {
+    background: #f8f9fa;
+}
+
+/* Enlève la bordure de la dernière ligne */
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ============================================
+   BADGES DE STATUT
+   ============================================ */
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 20px; /* Forme de pilule */
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Statut "En cours" (bleu) */
+.status-en_cours {
+    background: #17a2b8;
+    color: white;
+}
+
+/* Statut "Retourné" (vert) */
+.status-retourne {
+    background: #28a745;
+    color: white;
+}
+
+/* Statut "En retard" (rouge) */
+.status-en_retard {
+    background: #dc3545;
+    color: white;
+}
+
+/* ============================================
+   STATISTIQUES
+   ============================================ */
+.stats-grid {
+    display: grid; /* Grille CSS */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* Crée autant de colonnes que possible, min 250px */
+    gap: 20px; /* Espacement entre les cartes */
+    margin-top: 30px;
+}
+
+/* Carte de statistique */
+.stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 30px;
+    border-radius: 12px;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+/* Effet au survol */
+.stat-card:hover {
+    transform: translateY(-5px); /* Soulève la carte */
+}
+
+/* Carte d'alerte (rouge) pour les retards */
+.stat-card.alert {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+}
+
+.stat-card h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    opacity: 0.9; /* Légèrement transparent */
+}
+
+/* Valeur numérique de la statistique */
+.stat-value {
+    font-size: 48px;
+    font-weight: bold;
+}
+
+/* ============================================
+   MODALS (FENÊTRES POP-UP)
+   ============================================ */
+.modal {
+    display: none; /* Caché par défaut */
+    position: fixed; /* Position fixe sur l'écran */
+    z-index: 1000; /* Au-dessus de tout */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Fond noir semi-transparent */
+    animation: fadeIn 0.3s; /* Animation d'apparition */
+}
+
+/* Animation d'apparition du modal */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Contenu du modal (fenêtre blanche) */
+.modal-content {
+    background-color: white;
+    margin: 5% auto; /* Centré avec marge en haut */
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 600px; /* Largeur max 600px */
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideDown 0.3s; /* Animation de descente */
+}
+
+/* Animation de descente */
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px); /* Part de 50px plus haut */
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Bouton de fermeture (X) */
+.close {
+    color: #aaa;
+    float: right; /* À droite */
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close:hover {
+    color: #000; /* Devient noir au survol */
+}
+
+.modal-content h2 {
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* ============================================
+   FORMULAIRES
+   ============================================ */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Label du champ */
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 600;
+}
+
+/* Champs de saisie et select */
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+/* Effet quand on clique dans un champ */
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #667eea; /* Bordure bleue */
+}
+
+/* Actions du modal (boutons) */
+.modal-actions {
+    display: flex;
+    gap: 10px; /* Espacement entre boutons */
+    justify-content: flex-end; /* Aligné à droite */
+    margin-top: 25px;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN (POUR MOBILE)
+   ============================================ */
+@media (max-width: 768px) {
+    /* Écrans de moins de 768px de large */
+    
+    body {
+        padding: 10px;
+    }
+
+    header {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 1.5em; /* Titre plus petit */
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .section-header {
+        flex-direction: column; /* En colonne au lieu de ligne */
+        align-items: flex-start;
+    }
+
+    table {
+        font-size: 14px; /* Police plus petite */
+    }
+
+    th, td {
+        padding: 10px;
+    }
+
+    .modal-content {
+        width: 95%; /* Prend presque toute la largeur */
+        margin: 10% auto;
+        padding: 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr; /* Une seule colonne sur mobile */
+    }
+}
